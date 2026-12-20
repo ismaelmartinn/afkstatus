@@ -4,45 +4,57 @@
 
 **A lightweight AFK plugin for Paper servers.**
 
-Let players mark themselves as AFK, keep them safe while they're away, and see who is idle at a glance.
-
-[![Build](https://github.com/ismaelmartinn/AfkStatus/actions/workflows/build.yml/badge.svg)](https://github.com/ismaelmartinn/AfkStatus/actions/workflows/build.yml)
-![Paper](https://img.shields.io/badge/platform-Paper-blue)
+[![Build](https://github.com/ismaelmartinn/afkstatus/actions/workflows/build.yml/badge.svg)](https://github.com/ismaelmartinn/afkstatus/actions/workflows/build.yml)
+![Paper](https://img.shields.io/badge/Paper-26.4.1+-blue)
 ![Java](https://img.shields.io/badge/Java-25-orange)
-![Version](https://img.shields.io/badge/version-0.1.0-orange)
+![Version](https://img.shields.io/badge/version-0.1.0-lightgrey)
 ![Status](https://img.shields.io/badge/status-beta-yellow)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 </div>
 
----
+## Overview
 
-## ✨ Features
+AfkStatus lets players mark themselves as away from keyboard, protects them while they are away and lets everyone see who is currently idle. It is designed to be simple, lightweight and easy to configure.
 
-- **`/afk` command** to toggle your AFK status
-- **Server-wide announcements** when a player goes AFK or comes back
-- **Damage protection** — AFK players don't take damage
-- **Automatic return** — moving removes your AFK status
-- **Clean disconnects** — leaving the server clears your AFK status
-- **`/afk list`** to see who is currently AFK
-- **Configurable messages** in `config.yml`, reloadable with `/afk reload`
+## Table of contents
 
-## 📋 Requirements
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Commands](#commands)
+- [Configuration](#configuration)
+- [Known limitations](#known-limitations)
+- [Building from source](#building-from-source)
+- [Roadmap](#roadmap)
+- [Support](#support)
+- [License](#license)
+
+## Features
+
+- Toggle your AFK status with `/afk`
+- Server-wide announcement when a player goes AFK or returns
+- Damage protection while AFK
+- AFK status is cleared automatically when the player moves or disconnects
+- List all AFK players with `/afk list`
+- Fully configurable messages, reloadable without restarting the server
+
+## Requirements
 
 | Requirement | Version |
 |---|---|
 | Server software | [Paper](https://papermc.io) |
-| Minecraft | 26.x (see the latest release for exact versions) |
-| Java | 25 (required by Paper 26.1 and newer) |
+| Minecraft | 26.4.1 or newer |
+| Java | 25 |
 
-## 📦 Installation
+## Installation
 
-1. Download the latest `.jar` from the [Releases](../../releases) page.
-2. Drop it into your server's `plugins/` folder.
+1. Download the latest `.jar` from the [Releases](https://github.com/ismaelmartinn/afkstatus/releases) page.
+2. Place it in your server's `plugins/` folder.
 3. Restart the server.
-4. Edit `plugins/afk-plugin/config.yml` to your liking and run `/afk reload`.
+4. Edit `plugins/AfkStatus/config.yml` as needed and run `/afk reload` to apply the changes.
 
-## 💬 Commands
+## Commands
 
 | Command | Description |
 |---|---|
@@ -50,10 +62,7 @@ Let players mark themselves as AFK, keep them safe while they're away, and see w
 | `/afk list` | Show all AFK players |
 | `/afk reload` | Reload the configuration |
 
-> [!WARNING]
-> Permissions are not implemented yet in `0.1.0`. All commands can currently be used by every player, including `/afk reload`. Permission support is planned for the next release.
-
-## ⚙️ Configuration
+## Configuration
 
 Default `config.yml`:
 
@@ -68,40 +77,49 @@ mensajes:
   lista-varios: "Hay {cantidad} jugadores AFK:"
 ```
 
-| Placeholder | Replaced with |
+| Placeholder | Description |
 |---|---|
 | `{cantidad}` | Number of AFK players |
 
-> [!NOTE]
-> Default messages are in Spanish. You can translate them freely in `config.yml` and apply the changes with `/afk reload`.
+Default messages are in Spanish. They can be translated freely in `config.yml` and applied with `/afk reload`.
 
-## 🛠️ Building from source
+## Known limitations
+
+This is a beta release. The following limitations apply to version `0.1.0`:
+
+- **No permissions:** all commands, including `/afk reload`, can be used by every player.
+- **No automatic AFK detection:** players must use `/afk` manually.
+- **Spanish default messages:** an English configuration is planned.
+
+## Building from source
+
+Requires JDK 25.
 
 ```bash
-git clone https://github.com/ismaelmartinn/AfkStatus.git
-cd AfkStatus
+git clone https://github.com/ismaelmartinn/afkstatus.git
+cd afkstatus
 ./gradlew build
 ```
 
-The compiled plugin will be in `build/libs/`. You need JDK 25 installed.
+The compiled plugin is generated in `build/libs/`.
 
-Every push is also built automatically by GitHub Actions. You can download the latest development build from the [Actions](../../actions) tab.
+Every push is built automatically with GitHub Actions. Development builds can be downloaded from the [Actions](https://github.com/ismaelmartinn/afkstatus/actions) tab.
 
-## 🗺️ Roadmap
+## Roadmap
 
-- [ ] Permissions (`/afk` and `/afk reload`)
+- [ ] Permissions for `/afk` and `/afk reload`
 - [ ] Automatic AFK after a configurable period of inactivity
 - [ ] `[AFK]` tag in the tab list
 - [ ] Action bar reminder while AFK
 - [ ] Colored messages with MiniMessage
 - [ ] English default messages
 
-## 🐛 Support
+## Support
 
-Found a bug or have an idea? Please [open an issue](../../issues).
+Bug reports and feature requests are welcome in the [issue tracker](https://github.com/ismaelmartinn/afkstatus/issues).
 
-When reporting a bug, include your server version, plugin version and any errors from the console.
+When reporting a bug, please include your server version, plugin version and any relevant console errors.
 
-## 📄 License
+## License
 
-This project is licensed under the [MIT License](LICENSE).
+AfkStatus is released under the [MIT License](LICENSE).
