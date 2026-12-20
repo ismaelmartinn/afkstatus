@@ -1,9 +1,10 @@
-name: afk-plugin
+name: AfkStatus
 version: '${version}'
+description: Lightweight AFK plugin for Paper servers.
 
 main: com.ismartin.afkPlugin.AfkPlugin
 api-version: '26.4.1'
 load: POSTWORLD
 
-authors: [ ismartin ]
-website: ismartin.com
+authors: [ ismaelmartinn ]
+website: https://ismartin.com

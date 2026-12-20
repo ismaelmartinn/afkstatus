@@ -1,1 +1,1 @@
-rootProject.name = "afk-plugin"
+rootProject.name = "AfkStatus"
