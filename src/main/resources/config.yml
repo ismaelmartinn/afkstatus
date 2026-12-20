@@ -8,3 +8,5 @@ mensajes:
   solo-jugadores: "El comando solo lo puede ejecutar un jugador."
   lista-uno: "Hay {cantidad} jugador AFK:"
   lista-varios: "Hay {cantidad} jugadores AFK:"
+  ya-no-afk-actionbar: "Ya no estas afk"
+  afk-actionbar: "estás AFK."

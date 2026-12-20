@@ -6,5 +6,20 @@ main: com.ismartin.afkPlugin.AfkPlugin
 api-version: '26.4.1'
 load: POSTWORLD
 
+permissions:
+  afkstatus.*:
+    description: "Allows using all commands of this plugin"
+    default: op
+    children:
+      afkstatus.use: true
+      afkstatus.reload: true
+
+  afkstatus.use:
+    description: "Allows using command /afk and /afk list"
+    default: true
+  afkstatus.reload:
+    description: "Allows reloading AfkStatus config"
+    default: op
+
 authors: [ ismaelmartinn ]
 website: https://ismartin.com

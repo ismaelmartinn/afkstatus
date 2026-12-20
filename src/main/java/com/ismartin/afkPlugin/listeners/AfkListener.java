@@ -42,7 +42,11 @@ public class AfkListener implements Listener {
         if (jugadoresAfk.contains(player.getUniqueId()) && event.hasChangedBlock()) {
             server.sendMessage(
                     Component.text(player.getName(), NamedTextColor.AQUA)
-                            .append(Component.text(configMessage.getString("mensajes.ya-no-afk"), NamedTextColor.WHITE))
+                            .append(Component.text(configMessage.getString("mensajes.ya-no-afk", " ya no está AFK."), NamedTextColor.WHITE))
+            );
+            player.sendActionBar(
+                    Component.text("• ", NamedTextColor.AQUA)
+                            .append(Component.text(configMessage.getString("mensajes.ya-no-afk-actionbar", "Ya no estas afk"), NamedTextColor.WHITE))
             );
             jugadoresAfk.remove(player.getUniqueId());
         }

@@ -8,11 +8,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned
-- Permissions for `/afk` and `/afk reload`
 - Automatic AFK after a configurable period of inactivity
 - `[AFK]` tag in the tab list
-- Action bar reminder while AFK
+- Persistent action bar reminder while AFK
 - Colored messages with MiniMessage
+- English default messages
+
+## [0.2.0] - YYYY-MM-DD
+
+### Added
+- Permission `afkstatus.use` for `/afk` and `/afk list`, granted to everyone by default
+- Permission `afkstatus.reload` for `/afk reload`, granted to operators by default
+- Action bar message when a player goes AFK
+
+### Changed
+- The reload confirmation message now uses `mensajes.recargado` from `config.yml`
+- Messages fall back to a default text if a key is missing from `config.yml`
+
+### Fixed
+- `/afk reload` could be used by any player
 
 ## [0.1.0] - 2026-12-20
 
@@ -32,5 +46,6 @@ First public beta.
 - No automatic AFK detection yet
 - Default messages are in Spanish only
 
-[Unreleased]: https://github.com/ismaelmartinn/AfkStatus/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/ismaelmartinn/AfkStatus/releases/tag/v0.1.0
+[Unreleased]: https://github.com/ismaelmartinn/afkstatus/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ismaelmartinn/afkstatus/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/ismaelmartinn/afkstatus/releases/tag/v0.1.0

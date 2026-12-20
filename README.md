@@ -7,7 +7,7 @@
 [![Build](https://github.com/ismaelmartinn/afkstatus/actions/workflows/build.yml/badge.svg)](https://github.com/ismaelmartinn/afkstatus/actions/workflows/build.yml)
 ![Paper](https://img.shields.io/badge/Paper-26.4.1+-blue)
 ![Java](https://img.shields.io/badge/Java-25-orange)
-![Version](https://img.shields.io/badge/version-0.1.0-lightgrey)
+![Version](https://img.shields.io/badge/version-0.2.0-lightgrey)
 ![Status](https://img.shields.io/badge/status-beta-yellow)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -23,6 +23,7 @@ AfkStatus lets players mark themselves as away from keyboard, protects them whil
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Commands](#commands)
+- [Permissions](#permissions)
 - [Configuration](#configuration)
 - [Known limitations](#known-limitations)
 - [Building from source](#building-from-source)
@@ -37,6 +38,8 @@ AfkStatus lets players mark themselves as away from keyboard, protects them whil
 - Damage protection while AFK
 - AFK status is cleared automatically when the player moves or disconnects
 - List all AFK players with `/afk list`
+- Action bar message when you go AFK
+- Permission support, with `/afk reload` restricted to operators by default
 - Fully configurable messages, reloadable without restarting the server
 
 ## Requirements
@@ -62,6 +65,13 @@ AfkStatus lets players mark themselves as away from keyboard, protects them whil
 | `/afk list` | Show all AFK players |
 | `/afk reload` | Reload the configuration |
 
+## Permissions
+
+| Permission | Description | Default |
+|---|---|---|
+| `afkstatus.use` | Use `/afk` and `/afk list` | Everyone |
+| `afkstatus.reload` | Use `/afk reload` | Operators |
+
 ## Configuration
 
 Default `config.yml`:
@@ -85,9 +95,8 @@ Default messages are in Spanish. They can be translated freely in `config.yml` a
 
 ## Known limitations
 
-This is a beta release. The following limitations apply to version `0.1.0`:
+This is a beta release. The following limitations apply to version `0.2.0`:
 
-- **No permissions:** all commands, including `/afk reload`, can be used by every player.
 - **No automatic AFK detection:** players must use `/afk` manually.
 - **Spanish default messages:** an English configuration is planned.
 
@@ -107,10 +116,11 @@ Every push is built automatically with GitHub Actions. Development builds can be
 
 ## Roadmap
 
-- [ ] Permissions for `/afk` and `/afk reload`
+- [x] Permissions for `/afk` and `/afk reload`
 - [ ] Automatic AFK after a configurable period of inactivity
 - [ ] `[AFK]` tag in the tab list
-- [ ] Action bar reminder while AFK
+- [x] Action bar message when going AFK
+- [ ] Persistent action bar reminder while AFK
 - [ ] Colored messages with MiniMessage
 - [ ] English default messages
 

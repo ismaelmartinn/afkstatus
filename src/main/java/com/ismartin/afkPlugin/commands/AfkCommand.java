@@ -3,7 +3,6 @@ package com.ismartin.afkPlugin.commands;
 import com.ismartin.afkPlugin.AfkPlugin;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
@@ -26,26 +25,37 @@ public class AfkCommand {
 
     public LiteralCommandNode<CommandSourceStack> create() {
         return Commands.literal("afk")
+                .requires(source -> source.getSender().hasPermission("afkstatus.use"))
                 .executes(context -> {
                     var server = Bukkit.getServer();
                     var source = context.getSource();
                     var configMessage = plugin.getConfig();
 
+
                     if (!(source.getExecutor() instanceof Player player)) {
-                        source.getSender().sendMessage(Component.text(configMessage.getString("mensajes.solo-jugadores")));
+                        source.getSender().sendMessage(Component.text(configMessage.getString("mensajes.solo-jugadores", "El comando solo lo puede ejecutar un jugador.")));
                         return 0;
                     }
 
                     if (jugadoresAfk.contains(player.getUniqueId())) {
+
                         server.sendMessage(
                                 Component.text(player.getName(), NamedTextColor.AQUA)
-                                        .append(Component.text(configMessage.getString("mensajes.ya-no-afk"), NamedTextColor.WHITE))
+                                        .append(Component.text(configMessage.getString("mensajes.ya-no-afk", " ya no está AFK."), NamedTextColor.WHITE))
+                        );
+                        player.sendActionBar(
+                                Component.text("• ", NamedTextColor.AQUA)
+                                        .append(Component.text(configMessage.getString("mensajes.ya-no-afk-actionbar", "Ya no estas afk"), NamedTextColor.WHITE))
                         );
                         jugadoresAfk.remove(player.getUniqueId());
                     } else {
                         server.sendMessage(
                                 Component.text(player.getName(), NamedTextColor.AQUA)
-                                        .append(Component.text(configMessage.getString("mensajes.afk"), NamedTextColor.WHITE))
+                                        .append(Component.text(configMessage.getString("mensajes.afk"," está AFK."), NamedTextColor.WHITE))
+                        );
+                        player.sendActionBar(
+                                Component.text("• ", NamedTextColor.AQUA)
+                                        .append(Component.text(configMessage.getString("mensajes.afk-actionbar", "estás AFK."), NamedTextColor.WHITE))
                         );
                         jugadoresAfk.add(player.getUniqueId());
                     }
@@ -55,16 +65,15 @@ public class AfkCommand {
                         .executes(context -> {
                             var source = context.getSource();
                             var configMessage = plugin.getConfig();
-                            boolean isVoid = jugadoresAfk.isEmpty();
-                            if (isVoid) {
-                                source.getSender().sendMessage(Component.text(configMessage.getString("mensajes.lista-vacia"), NamedTextColor.RED));
+                            if (jugadoresAfk.isEmpty()) {
+                                source.getSender().sendMessage(Component.text(configMessage.getString("mensajes.lista-vacia", "No hay jugadores AFK."), NamedTextColor.RED));
                             } else {
                                 if (jugadoresAfk.size() == 1) {
-                                    String texto = configMessage.getString("mensajes.lista-uno");
+                                    String texto = configMessage.getString("mensajes.lista-uno", "Hay {cantidad} jugador AFK:");
                                     String resultado = texto.replace("{cantidad}", Integer.toString(jugadoresAfk.size()));
                                     source.getSender().sendMessage(Component.text(resultado, NamedTextColor.WHITE));
                                 } else {
-                                    String texto = configMessage.getString("mensajes.lista-varios");
+                                    String texto = configMessage.getString("mensajes.lista-varios", "Hay {cantidad} jugadores AFK:");
                                     String resultado = texto.replace("{cantidad}", Integer.toString(jugadoresAfk.size()));
                                     source.getSender().sendMessage(Component.text(resultado, NamedTextColor.WHITE));
                                 }
@@ -82,11 +91,13 @@ public class AfkCommand {
                 // Reload config.yml
 
                 .then(Commands.literal("reload")
+                        .requires(source -> source.getSender().hasPermission("afkstatus.reload"))
                         .executes(context -> {
-                            var source = context.getSource();
                             plugin.reloadConfig();
+                            var configMessage = plugin.getConfig();
+                            var source = context.getSource();
                             source.getSender().sendMessage(Component.text(
-                                    "Configuración recargada.",
+                                    configMessage.getString("mensajes.recargado", "Configuración recargada."),
                                     NamedTextColor.WHITE
                             ));
                             return Command.SINGLE_SUCCESS;
