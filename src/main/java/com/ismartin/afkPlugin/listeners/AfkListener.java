@@ -37,16 +37,20 @@ public class AfkListener implements Listener {
     @EventHandler
     public void moveCancelAfk(PlayerMoveEvent event) {
         Player player = event.getPlayer();
-        var server = Bukkit.getServer();
-        var configMessage = plugin.getConfig();
+
         if (jugadoresAfk.contains(player.getUniqueId()) && event.hasChangedBlock()) {
+            var server = Bukkit.getServer();
+            var configMessage = plugin.getConfig();
             server.sendMessage(
-                    Component.text(player.getName(), NamedTextColor.AQUA)
-                            .append(Component.text(configMessage.getString("mensajes.ya-no-afk", " ya no está AFK."), NamedTextColor.WHITE))
+                    Component.text()
+                            .append(Component.text("☼ ", NamedTextColor.YELLOW))
+                            .append(Component.text(player.getName(), NamedTextColor.AQUA))
+                            .append(Component.text(configMessage.getString("mensajes.ya-no-afk", " ha vuelto"), NamedTextColor.WHITE))
             );
             player.sendActionBar(
-                    Component.text("• ", NamedTextColor.AQUA)
-                            .append(Component.text(configMessage.getString("mensajes.ya-no-afk-actionbar", "Ya no estas afk"), NamedTextColor.WHITE))
+                    Component.text()
+                            .append(Component.text("☼ ", NamedTextColor.YELLOW))
+                            .append(Component.text(configMessage.getString("mensajes.ya-no-afk-actionbar", "Has vuelto"), NamedTextColor.WHITE))
             );
             jugadoresAfk.remove(player.getUniqueId());
         }
