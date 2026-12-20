@@ -1,0 +1,10 @@
+# Configuración de AfkStatus
+
+mensajes:
+  afk: " está AFK."
+  ya-no-afk: " ya no está AFK."
+  lista-vacia: "No hay jugadores AFK."
+  recargado: "Configuración recargada."
+  solo-jugadores: "El comando solo lo puede ejecutar un jugador."
+  lista-uno: "Hay {cantidad} jugador AFK:"
+  lista-varios: "Hay {cantidad} jugadores AFK:"

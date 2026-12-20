@@ -1,0 +1,9 @@
+name: afk-plugin
+version: '${version}'
+
+main: com.ismartin.afkPlugin.AfkPlugin
+api-version: '26.4.1'
+load: POSTWORLD
+
+authors: [ ismartin ]
+website: ismartin.com
