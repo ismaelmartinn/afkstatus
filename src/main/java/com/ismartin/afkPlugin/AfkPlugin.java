@@ -13,12 +13,6 @@ public final class AfkPlugin extends JavaPlugin {
 
     private final Set<UUID> jugadoresAfk = new HashSet<>();
 
-
-    public void reloadConfig() {
-        super.reloadConfig();
-    }
-
-
     @Override
     public void onEnable() {
         // Plugin startup logic
@@ -29,8 +23,6 @@ public final class AfkPlugin extends JavaPlugin {
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->  {
             event.registrar().register(afkCommand.create());
         });
-
-
     }
 
     @Override

@@ -79,12 +79,14 @@ Default `config.yml`:
 ```yaml
 mensajes:
   afk: " está AFK."
-  ya-no-afk: " ya no está AFK."
-  lista-vacia: "No hay jugadores AFK."
+  ya-no-afk: " ha vuelto."
+  lista-vacia: "No hay nadie AFK ahora mismo."
   recargado: "Configuración recargada."
   solo-jugadores: "El comando solo lo puede ejecutar un jugador."
   lista-uno: "Hay {cantidad} jugador AFK:"
   lista-varios: "Hay {cantidad} jugadores AFK:"
+  ya-no-afk-actionbar: "Has vuelto"
+  afk-actionbar: "Estás AFK · Muévete para volver"
 ```
 
 | Placeholder | Description |

@@ -45,7 +45,7 @@ public class AfkListener implements Listener {
                     Component.text()
                             .append(Component.text("☼ ", NamedTextColor.YELLOW))
                             .append(Component.text(player.getName(), NamedTextColor.AQUA))
-                            .append(Component.text(configMessage.getString("mensajes.ya-no-afk", " ha vuelto"), NamedTextColor.WHITE))
+                            .append(Component.text(configMessage.getString("mensajes.ya-no-afk", " ha vuelto."), NamedTextColor.WHITE))
             );
             player.sendActionBar(
                     Component.text()

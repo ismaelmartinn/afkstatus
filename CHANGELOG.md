@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Colored messages with MiniMessage
 - English default messages
 
-## [0.2.0] - YYYY-MM-DD
+## [0.2.0] - 2026-12-21
 
 ### Added
 - Permission `afkstatus.use` for `/afk` and `/afk list`, granted to everyone by default
