@@ -6,7 +6,9 @@
 
 Let players mark themselves as AFK, keep them safe while they're away, and see who is idle at a glance.
 
+[![Build](https://github.com/ismaelmartinn/AfkStatus/actions/workflows/build.yml/badge.svg)](https://github.com/ismaelmartinn/AfkStatus/actions/workflows/build.yml)
 ![Paper](https://img.shields.io/badge/platform-Paper-blue)
+![Java](https://img.shields.io/badge/Java-25-orange)
 ![Version](https://img.shields.io/badge/version-0.1.0-orange)
 ![Status](https://img.shields.io/badge/status-beta-yellow)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -31,7 +33,7 @@ Let players mark themselves as AFK, keep them safe while they're away, and see w
 |---|---|
 | Server software | [Paper](https://papermc.io) |
 | Minecraft | 26.x (see the latest release for exact versions) |
-| Java | The version required by your Paper build |
+| Java | 25 (required by Paper 26.1 and newer) |
 
 ## 📦 Installation
 
@@ -81,7 +83,9 @@ cd AfkStatus
 ./gradlew build
 ```
 
-The compiled plugin will be in `build/libs/`.
+The compiled plugin will be in `build/libs/`. You need JDK 25 installed.
+
+Every push is also built automatically by GitHub Actions. You can download the latest development build from the [Actions](../../actions) tab.
 
 ## 🗺️ Roadmap
 

@@ -34,4 +34,3 @@ First public beta.
 
 [Unreleased]: https://github.com/ismaelmartinn/AfkStatus/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/ismaelmartinn/AfkStatus/releases/tag/v0.1.0
-
